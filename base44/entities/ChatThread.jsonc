@@ -1,0 +1,34 @@
+{
+  "name": "ChatThread",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Thread name / topic"
+    },
+    "bus_build_id": {
+      "type": "string",
+      "description": "Associated build ID"
+    },
+    "bus_build_name": {
+      "type": "string",
+      "description": "Cached build name for display"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "concluded",
+        "archived"
+      ],
+      "default": "active"
+    },
+    "created_by_name": {
+      "type": "string",
+      "description": "Display name of the user who created this thread"
+    }
+  },
+  "required": [
+    "name"
+  ]
+}

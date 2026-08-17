@@ -1,0 +1,82 @@
+{
+  "name": "BusBuild",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Bus build name/identifier (e.g., Bus #47 - School Conversion)"
+    },
+    "client": {
+      "type": "string",
+      "description": "Client or customer name"
+    },
+    "bus_type": {
+      "type": "string",
+      "description": "Type of bus being fabricated"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "in_progress",
+        "on_hold",
+        "completed"
+      ],
+      "default": "planning"
+    },
+    "current_phase": {
+      "type": "string",
+      "enum": [
+        "general",
+        "electrical",
+        "carpentry",
+        "plumbing",
+        "finishing",
+        "exterior",
+        "inspection"
+      ],
+      "default": "general"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "target_completion": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "URL to a cover photo of the bus"
+    },
+    "archived": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the build is archived (hidden from dashboard and schedule)"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

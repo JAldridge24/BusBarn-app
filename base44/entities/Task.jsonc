@@ -1,0 +1,136 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Task title"
+    },
+    "description": {
+      "type": "string"
+    },
+    "bus_build_id": {
+      "type": "string",
+      "description": "ID of the associated bus build"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "general",
+        "electrical",
+        "carpentry",
+        "plumbing",
+        "finishing",
+        "exterior",
+        "inspection"
+      ]
+    },
+    "task_tier": {
+      "type": "string",
+      "enum": [
+        "parent",
+        "subtask"
+      ],
+      "default": "subtask",
+      "description": "Whether this is a parent task (broad category) or a subtask (specific area)"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "description": "ID of the parent task this subtask belongs to (only set for subtasks)"
+    },
+    "is_template": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this task is a master template in the library"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Display name of the assigned user (from User entity)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "todo",
+        "in_progress",
+        "review",
+        "done",
+        "redo_required"
+      ],
+      "default": "todo"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "depends_on_id": {
+      "type": "string",
+      "description": "ID of the task this task depends on"
+    },
+    "redo_reason": {
+      "type": "string",
+      "description": "Reason for redo request"
+    },
+    "redo_source_id": {
+      "type": "string",
+      "description": "ID of the original task that triggered this redo task"
+    },
+    "sort_order": {
+      "type": "number",
+      "description": "Numeric order for sorting tasks within a build or parent"
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "done": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "comment": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Array of uploaded photos with optional comments"
+    }
+  },
+  "required": [
+    "title",
+    "phase"
+  ]
+}

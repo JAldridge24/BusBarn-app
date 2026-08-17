@@ -1,0 +1,26 @@
+{
+  "name": "ShopMessage",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "Message content"
+    },
+    "sender_name": {
+      "type": "string",
+      "description": "Full name of the sender"
+    },
+    "sender_email": {
+      "type": "string",
+      "description": "Email of the sender"
+    },
+    "thread_id": {
+      "type": "string",
+      "description": "ID of the chat thread this message belongs to"
+    }
+  },
+  "required": [
+    "text",
+    "sender_name"
+  ]
+}
